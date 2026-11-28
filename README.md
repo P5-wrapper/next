@@ -4,19 +4,27 @@
 
 A [Next.js](https://nextjs.org) specific wrapper for
 [@p5-wrapper/react](https://github.com/P5-wrapper/react), a component to
-integrate [P5.js](https://p5js.org/) sketches into [React](https://react.dev/)
+integrate [p5.js](https://p5js.org/) sketches into [React](https://react.dev/)
 apps.
 
 > **Note:**
 >
 > This library simply re-exports the
 > [@p5-wrapper/react component](https://github.com/P5-wrapper/react) as a
-> Next.js dynamic component using
-> [`next/dynamic`](https://nextjs.org/docs/app/api-reference/components/dynamic)
+> `Next.js` dynamic component using
+> [`next/dynamic`](https://nextjs.org/docs/app/guides/lazy-loading#nextdynamic)
 > with server-side rendering disabled. Nothing more.
 >
 > For more in-depth information on the base component, check the documentation
 > via [the @p5-wrapper/react docs](https://github.com/P5-wrapper/react).
+
+## Features
+
+- `NextReactP5Wrapper`, a drop-in `P5Canvas` for `Next.js` apps
+- Client-side-only rendering via `next/dynamic` with `ssr: false`, because `p5`
+  manipulates the DOM and cannot run during server-side rendering
+- All `P5Canvas` props forwarded straight through to the underlying component
+- No runtime dependencies of its own, ESM and CJS builds with bundled types
 
 ## Installation
 
@@ -29,7 +37,7 @@ and must be installed in your project:
 
 ## Usage
 
-To use the component in your Next.js project, simply import it like so:
+To use the component in your `Next.js` project, simply import it like so:
 
 ```tsx
 import { NextReactP5Wrapper } from "@p5-wrapper/next";
@@ -57,33 +65,64 @@ export default function Page() {
 ```
 
 All props supported by [`P5Canvas`](https://github.com/P5-wrapper/react#props)
-can be passed straight through — `NextReactP5Wrapper` forwards everything to the
+can be passed straight through. `NextReactP5Wrapper` forwards everything to the
 underlying component. See the
 [@p5-wrapper/react documentation](https://github.com/P5-wrapper/react) for the
 full list of props, custom updaters, fallback UIs, and error and loading
 handling.
 
-## Why dynamic with `ssr: false`?
+### Why dynamic with `ssr: false`?
 
-p5 sketches manipulate the DOM and browser APIs directly, which do not exist
+`p5` sketches manipulate the DOM and browser APIs directly, which do not exist
 during server-side rendering. The wrapper therefore loads `P5Canvas` client side
 only, which is also what
-[Next.js recommends](https://nextjs.org/docs/app/api-reference/components/dynamic#skipping-ssr)
+[Next.js recommends](https://nextjs.org/docs/app/guides/lazy-loading#skipping-ssr)
 for browser-only libraries.
+
+## Repository layout
+
+```
+./                         # repository root
+├── .agents/               # agent configuration (DotAgents protocol)
+├── .github/               # CI, CD, CodeQL workflows and the setup action
+├── src/                   # the single-file library adapter
+├── tests/                 # Vitest tests plus the setup bootstrap
+├── .gitattributes         # git attributes
+├── .gitignore             # git ignore rules
+├── AGENTS.md              # agent-facing documentation
+├── biome.json             # Biome configuration
+├── CLAUDE.md              # symlink to AGENTS.md
+├── LICENSE                # MIT licence
+├── package.json           # pnpm manifest and scripts
+├── pnpm-lock.yaml         # pnpm lockfile
+├── pnpm-workspace.yaml    # pnpm workspace settings
+├── README.md              # this file
+├── tsconfig.json          # strict TypeScript config
+├── tsconfig.node.json     # TypeScript config for the Vite config file
+└── vite.config.ts         # library build and Vitest config
+```
 
 ## Development
 
-The source code for the component is in the `src` directory. You will need
-[Node.js](https://nodejs.org) and [pnpm](https://pnpm.io) — the exact versions
-are pinned in [`package.json`](package.json).
+| Command              | Description                                |
+| -------------------- | ------------------------------------------ |
+| `pnpm dev`           | Run the `Vite` dev tooling                 |
+| `pnpm format`        | Format all files with `Biome`              |
+| `pnpm lint`          | Check formatting and lint with `Biome`     |
+| `pnpm test`          | Run the `Vitest` suite                     |
+| `pnpm test:coverage` | Run tests with coverage                    |
+| `pnpm test:watch`    | Watch mode                                 |
+| `pnpm build`         | Clean, type check, and build the library   |
+| `pnpm integrate`     | `lint`, `test`, and `build` in one command |
 
-To run the Vite dev tooling:
+The usual flow is to edit, run `pnpm format`, and check with `pnpm lint`. Run
+`pnpm integrate` as the final check at the end of a changeset, before opening a
+pull request, to catch any CI failures early. CI runs these checks
+automatically, but checking locally first saves a round trip. You will need
+[Node.js](https://nodejs.org) and [pnpm](https://pnpm.io). The exact versions
+are pinned in [`package.json`](package.json), so run `pnpm install` first.
 
-```sh
-pnpm dev
-```
-
-### Contributing
+## Contributing
 
 Before opening a pull request, make sure your changes pass every quality gate:
 
@@ -91,24 +130,23 @@ Before opening a pull request, make sure your changes pass every quality gate:
 pnpm integrate
 ```
 
-This runs the same checks as CI — formatting, linting, tests, and builds. Pull
-requests are reviewed against the
+Pull requests are reviewed against the
 [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and must keep the
 public API in `src/main.tsx` backwards compatible. Commits follow the
 [conventional commit](https://www.conventionalcommits.org) style (`feat:`,
-`fix:`, `chore:`, etc.) — emoji prefixes are only used by automated pull
+`fix:`, `chore:`, etc.). Emoji prefixes are only used by automated pull
 requests.
 
-The `typescript` dependency is pinned to the latest `6.x.x` release on purpose:
-TypeScript 7 (Go-based) is not yet feature compatible with the JavaScript-based
-v6 API that the build toolchain builds on. Please do not bump past `6.x.x` or
-widen the pin in pull requests — we wait for full feature parity before
-migrating to v7, no half measures.
+The `typescript` dependency is pinned to the current major on purpose. The next
+major (Go-based) is not yet feature compatible with the JavaScript-based current
+API that the build toolchain builds on. Please do not bump past the pinned major
+or widen the pin in pull requests. We wait for full feature parity before
+migrating to the next major, no half measures.
 
-#### AI-assisted contributions
+### AI-assisted contributions
 
-Contributions developed with the assistance of an AI agent are welcome, but you
-— the developer — are always the ultimately responsible individual for your
+Contributions developed with the assistance of an AI agent are welcome, but you,
+the developer, are always the ultimately responsible individual for your
 contributions. AI agents cannot author or certify them. When AI assistance is
 used:
 
@@ -116,9 +154,15 @@ used:
   [Developer Certificate of Origin](https://developercertificate.org/) for the
   work yourself
 - Optionally credit the agent with an `Assisted-by: LLM` trailer in the commit
-  message, as
-  [recommended by the Linux kernel team](https://docs.kernel.org/process/coding-assistants.html)
+  message
 - Ensure all work adheres to the [MIT licence](LICENSE)
 
-See [`AGENTS.md`](AGENTS.md) for the full set of rules agents follow in this
-repository.
+## Documentation
+
+Agent-facing docs for this repo live in [`AGENTS.md`](AGENTS.md) and
+[`.agents/`](.agents/). The library source is in `src/` and the tests in
+`tests/`.
+
+## Licence
+
+This repository is licensed under the [MIT licence](./LICENSE).
