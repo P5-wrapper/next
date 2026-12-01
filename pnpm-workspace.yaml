@@ -1,7 +1,9 @@
+engineStrict: true
 autoInstallPeers: true
 dedupePeerDependents: true
 strictPeerDependencies: true
 minimumReleaseAgeStrict: true
+minimumReleaseAge: 1440
 
 overrides:
   "@babel/plugin-proposal-private-methods": npm:@babel/plugin-transform-private-methods@^7.29.7
