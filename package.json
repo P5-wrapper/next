@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.0",
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.9",
     "@microsoft/api-extractor": "^7.60.1",
     "@p5-wrapper/react": "^5.0.4",
     "@testing-library/jest-dom": "7.0.1",
@@ -76,7 +76,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "happy-dom": "^21.0.4",
     "next": "^16.4.5",
-    "p5": "2.3.4",
+    "p5": "2.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rimraf": "^6.1.4",
