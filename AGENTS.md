@@ -14,7 +14,7 @@ with server-side rendering disabled.
 ./                         # repository root
 ├── .agents/               # agent configuration (DotAgents protocol)
 ├── .git/                  # git internals
-├── .github/               # CI, CD, CodeQL workflows and the setup composite action
+├── .github/               # CI, CD, CodeQL, Pullfrog workflows and the setup action
 ├── dist/                  # build output, gitignored
 ├── node_modules/          # installed dependencies, gitignored
 ├── src/                   # library source (single-file adapter) and Vite env types
@@ -164,9 +164,11 @@ composite setup action. CD runs on pushes to `main` and manual dispatch and
 never cancels in-progress runs. It publishes the package to `npm` with
 provenance plus a matching GitHub release. `CodeQL` runs on pull requests and
 pushes to `main`. `Dependabot` runs monthly for `npm` and GitHub Actions, one
-grouped pull request each, ignoring semver-major updates. Workflows declare
-`permissions: {}` at the top and grant minimal per-job permissions. Keep it this
-way.
+grouped pull request each, ignoring semver-major updates. `pullfrog.yml` runs on
+manual dispatch only and hands a prompt to the `Pullfrog` agent via OIDC
+(`id-token: write`). Workflows declare `permissions: {}` at the top and grant
+minimal per-job permissions, except `pullfrog.yml`, which declares
+`contents: read`. Keep it this way.
 
 ## Guardrails
 

@@ -59,5 +59,6 @@ build, and an `npm` dry run. CI cancels in-progress runs. CD
 never cancels in-progress runs. It publishes the package to `npm` with
 provenance through the `production` GitHub environment plus a matching GitHub
 release. `CODEQL.yml` runs security analysis on PRs and pushes to `main`.
-`Dependabot` runs monthly for `npm` and GitHub Actions, one grouped pull request
-each, ignoring semver-major updates.
+`pullfrog.yml` runs on manual dispatch only and hands a prompt to the `Pullfrog`
+agent via OIDC. `Dependabot` runs monthly for `npm` and GitHub Actions, one
+grouped pull request each, ignoring semver-major updates.
