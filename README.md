@@ -84,7 +84,7 @@ for browser-only libraries.
 ```
 ./                         # repository root
 ├── .agents/               # agent configuration (DotAgents protocol)
-├── .github/               # CI, CD, CodeQL workflows and the setup action
+├── .github/               # CI, CD, CodeQL, Pullfrog workflows and the setup action
 ├── src/                   # the single-file library adapter
 ├── tests/                 # Vitest tests plus the setup bootstrap
 ├── .gitattributes         # git attributes
