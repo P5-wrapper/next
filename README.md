@@ -1,22 +1,22 @@
-![@P5-wrapper/next](https://socialify.git.ci/p5-wrapper/next/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F8%2F8e%2FNextjs-logo.svg&name=1&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
+![@p5-wrapper/next](https://socialify.git.ci/p5-wrapper/next/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F8%2F8e%2FNextjs-logo.svg&name=1&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
 
-# @P5-wrapper/next
+# @p5-wrapper/next
 
 A [Next.js](https://nextjs.org) specific wrapper for
-[@p5-wrapper/react](https://github.com/P5-wrapper/react), a component to
+[@p5-wrapper/react](https://github.com/p5-wrapper/react), a component to
 integrate [p5.js](https://p5js.org/) sketches into [React](https://react.dev/)
 apps.
 
 > **Note:**
 >
 > This library simply re-exports the
-> [@p5-wrapper/react component](https://github.com/P5-wrapper/react) as a
+> [@p5-wrapper/react component](https://github.com/p5-wrapper/react) as a
 > `Next.js` dynamic component using
 > [`next/dynamic`](https://nextjs.org/docs/app/guides/lazy-loading#nextdynamic)
 > with server-side rendering disabled. Nothing more.
 >
 > For more in-depth information on the base component, check the documentation
-> via [the @p5-wrapper/react docs](https://github.com/P5-wrapper/react).
+> via [the @p5-wrapper/react docs](https://github.com/p5-wrapper/react).
 
 ## Features
 
@@ -64,10 +64,10 @@ export default function Page() {
 }
 ```
 
-All props supported by [`P5Canvas`](https://github.com/P5-wrapper/react#props)
+All props supported by [`P5Canvas`](https://github.com/p5-wrapper/react#props)
 can be passed straight through. `NextReactP5Wrapper` forwards everything to the
 underlying component. See the
-[@p5-wrapper/react documentation](https://github.com/P5-wrapper/react) for the
+[@p5-wrapper/react documentation](https://github.com/p5-wrapper/react) for the
 full list of props, custom updaters, fallback UIs, and error and loading
 handling.
 
@@ -107,7 +107,7 @@ for browser-only libraries.
 | Command              | Description                                |
 | -------------------- | ------------------------------------------ |
 | `pnpm dev`           | Run the `Vite` dev tooling                 |
-| `pnpm format`        | Format all files with `Biome`              |
+| `pnpm format`        | Format and lint-fix all files with `Biome` |
 | `pnpm lint`          | Check formatting and lint with `Biome`     |
 | `pnpm test`          | Run the `Vitest` suite                     |
 | `pnpm test:coverage` | Run tests with coverage                    |
@@ -118,9 +118,9 @@ for browser-only libraries.
 The usual flow is to edit, run `pnpm format`, and check with `pnpm lint`. Run
 `pnpm integrate` as the final check at the end of a changeset, before opening a
 pull request, to catch any CI failures early. CI runs these checks
-automatically, but checking locally first saves a round trip. You will need
-[Node.js](https://nodejs.org) and [pnpm](https://pnpm.io). The exact versions
-are pinned in [`package.json`](package.json), so run `pnpm install` first.
+automatically. You will need [Node.js](https://nodejs.org) and
+[pnpm](https://pnpm.io). The exact versions are pinned in
+[`package.json`](package.json), so run `pnpm install` first.
 
 ## Contributing
 
@@ -137,11 +137,11 @@ public API in `src/main.tsx` backwards compatible. Commits follow the
 `fix:`, `chore:`, etc.). Emoji prefixes are only used by automated pull
 requests.
 
-The `typescript` dependency is pinned to the current major on purpose. The next
-major (Go-based) is not yet feature compatible with the JavaScript-based current
-API that the build toolchain builds on. Please do not bump past the pinned major
-or widen the pin in pull requests. We wait for full feature parity before
-migrating to the next major, no half measures.
+The `typescript` dependency pin in [`package.json`](package.json) is deliberate.
+The next major (Go-based) is not yet feature compatible with the
+JavaScript-based current API that the build toolchain builds on. Please do not
+bump past the pinned major or widen the pin in pull requests. We wait for full
+feature parity before migrating to the next major, no half measures.
 
 ### AI-assisted contributions
 

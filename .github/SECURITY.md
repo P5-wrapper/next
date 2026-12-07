@@ -13,13 +13,13 @@
 To report a security vulnerability, please follow these steps:
 
 1. **For non-critical issues**:
-   [Open a new issue](https://github.com/P5-wrapper/next/issues/new) and select
+   [Open a new issue](https://github.com/p5-wrapper/next/issues/new) and select
    the "Bug Report" template. Add the `security` label to your issue.
 2. **For critical vulnerabilities**: Please report them by tagging the core
    maintainers directly (see the [Contacts section](#contacts) below).
 
 Security issues are a priority, and we aim to resolve them within 48 hours. If
-we cannot resolve a security vulnerability in the wrapper itself, we will raise
+we cannot resolve a security vulnerability in the library itself, we will raise
 the issue upstream with relevant parties such as 3rd party package maintainers
 where possible.
 
@@ -45,4 +45,4 @@ When we receive a security bug report, we will:
 3. Publish a security advisory if necessary
 
 We appreciate your help in keeping
-[@p5-wrapper/next](https://github.com/P5-wrapper/next) secure!
+[@p5-wrapper/next](https://github.com/p5-wrapper/next) secure!

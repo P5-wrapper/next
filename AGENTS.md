@@ -82,14 +82,25 @@ uses `Vite` and `tsc`.
   imperative `p5` patterns into this package
 - Package management: `pnpm` is the package manager, with the exact version
   pinned in the `packageManager` field of `package.json`. How a contributor
-  installs pnpm locally is their own affair. The `pnpm-lock.yaml` lockfile is
+  installs `pnpm` locally is their own affair. The `pnpm-lock.yaml` lockfile is
   committed and must never be deleted or regenerated casually. Run
-  `pnpm install` after dependency changes and commit the result
-- Supply chain: `pnpm-workspace.yaml` enforces `strictPeerDependencies` and
-  `minimumReleaseAgeStrict`, and sets `allowBuilds` with `esbuild: false` and
+  `pnpm install` after dependency changes and commit the resulting lockfile diff
+- Supply chain: `pnpm-workspace.yaml` enforces `strictPeerDependencies`,
+  `minimumReleaseAgeStrict`, and `allowBuilds` with `esbuild: false` and
   `sharp: false`, so no package build scripts run. Do not add
-  `postinstall`-executing packages or widen these settings without explicit
-  permission
+  `postinstall`-executing packages to the allowlist or widen these settings
+  without explicit permission. Do not add exclusions under
+  `minimumReleaseAgeExclude` at all without express permission from the user,
+  with the reasoning given for approval. The goal is to avoid such exclusions
+  entirely to keep the supply-chain attack surface down
+- GitHub Actions references use major tags only (for example
+  `actions/checkout@v7`, never `actions/checkout@v7.0.1`). This matches the
+  major-floor preference for toolchain ranges in `package.json`. `Dependabot`
+  ignores semver-major updates and moves minor and patch versions, so exact pins
+  are unnecessary and only create drift between repositories. The one exception
+  is actions that publish no moving major tag (currently
+  `lucassabreu/comment-coverage-clover`), which take an exact pin that
+  `Dependabot` moves within the major
 - Babel plugin override: `pnpm-workspace.yaml` overrides the deprecated upstream
   `@babel/plugin-proposal-private-methods` with
   `npm:@babel/plugin-transform-private-methods` on the same major line. This was
@@ -154,7 +165,9 @@ uses `Vite` and `tsc`.
   go and take ownership of every file you touch. If formatting or linting fixes
   issues in files you did not originally author, do not revert those fixes. CI
   would break again. Accept responsibility for the state of the codebase after
-  your changes
+  your changes. When the `packageManager` field, the `engines` field, or the
+  `devEngines` field in `package.json` moves, the environment examples in
+  `.github/ISSUE_TEMPLATE.md` move with them in the same change
 
 ## CI/CD and releases
 
@@ -175,27 +188,30 @@ minimal per-job permissions, except `pullfrog.yml`, which declares
 - Present a detailed plan and obtain explicit approval before making project
   changes
 - Never run any git operation that alters history or state without explicit
-  per-occasion permission, including `git add`, `git commit`, `git push`,
-  `git reset`, `git rebase`, `git merge`, `git checkout` when it discards
-  changes, `git restore`, `git stash`, `git cherry-pick`, `git revert`,
-  `git tag`, and `git branch -D`. Never use `git clean`,
-  `git checkout -- <file>`, `git reset --hard`, force-push, or modify protected
-  branches (`main`). Never rewrite published history. Read-only git commands
-  (`git status`, `git diff`, `git log`, `git show`, `git branch --show-current`,
-  `git ls-files`) are always permitted
+  per-occasion permission from the user. Prior approval does not carry forward.
+  This includes `git add`, `git commit`, `git push`, `git reset`, `git rebase`,
+  `git merge`, `git checkout` when it discards changes, `git restore`,
+  `git stash`, `git cherry-pick`, `git revert`, `git tag`, and `git branch -D`.
+  Never use `git clean`, `git checkout -- <file>`, `git reset --hard`, or any
+  other command that discards uncommitted work. Never force-push, rewrite
+  published history, amend published commits, skip hooks, or modify protected
+  branches (`main`). Read-only git commands (`git status`, `git diff`,
+  `git log`, `git show`, `git branch --show-current`, `git ls-files`) are always
+  permitted
 - Do not delete files, remove code, or make destructive changes without explicit
   permission. Investigate before overwriting
-- Never operate outside the project root unless explicitly instructed to. This
-  applies to reading, writing, creating, and deleting files as well as to any
-  command whose effects land outside the root. Destructive actions outside the
-  project root are forbidden in all circumstances. The one exception is scratch
-  work in `/tmp`, and only when asked for. Anything created there is still
-  subject to the non-destructive rules, so do not delete, overwrite, or modify
-  anything in `/tmp` that you did not create yourself
+- Never operate outside the project root unless explicitly instructed to, and
+  this applies to reading, writing, creating, and deleting files as well as to
+  any command whose effects land outside the root. Destructive actions outside
+  the project root are forbidden in all circumstances. The one exception is
+  scratch work in `/tmp`, and only when asked for. Anything created there is
+  still subject to the non-destructive rules, so do not delete, overwrite, or
+  modify anything in `/tmp` that you did not create yourself
 - Do not modify GitHub Actions workflows or the composite setup action without
   explicit permission. Propose CI fixes and wait for approval
 - Never publish to `npm` locally. Publishing runs only in CD on push to `main`
-  via OIDC trusted publishing
+  via OIDC trusted publishing. The demo, if any, deploys to GitHub Pages only
+  from CD on push to `main`
 - Never rename, remove, or change the signature of anything exported from
   `src/main.tsx` without an explicit versioning discussion. Exports are a semver
   contract
@@ -206,7 +222,8 @@ minimal per-job permissions, except `pullfrog.yml`, which declares
 - Never disable or skip tests, lint rules, or type checks to make a change pass.
   Fix the code, not the gate
 - If you encounter a pre-existing issue that affects CI, CD, or published
-  package consumers, you must fix it. Do not ignore or defer it
+  package consumers, you must fix it. Do not ignore or defer it regardless of
+  whether your own changes introduced it
 
 ## Pointers
 

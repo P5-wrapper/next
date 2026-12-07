@@ -18,11 +18,11 @@ Please fill out this template to help us address your issue as quickly as possib
 
 <!-- A clear and concise description of the issue -->
 
-## Expected Behavior
+## Expected Behaviour
 
 <!-- What did you expect to happen? -->
 
-## Actual Behavior
+## Actual Behaviour
 
 <!-- What actually happened? Include screenshots if applicable -->
 
@@ -45,7 +45,7 @@ Please fill out this template to help us address your issue as quickly as possib
 - Next.js Version: <!-- e.g., 16.3.4 -->
 - Browser: <!-- e.g., Chrome 124, Firefox 126 -->
 - OS: <!-- e.g., macOS 15.5, Windows 11 24H2 -->
-- Node.js Version: <!-- e.g., 24.20.0 -->
+- Node.js Version: <!-- e.g., 26.0.0 -->
 
 ## Additional Context
 

@@ -1,18 +1,18 @@
 # Support Guidelines
 
 We track bugs, user questions, suggestions, and requests through
-[issues](https://github.com/P5-wrapper/next/issues).
+[issues](https://github.com/p5-wrapper/next/issues).
 
 ## Need help with something?
 
 If you need help with using the library or have questions about its
 functionality:
 
-1. Check the [documentation](https://github.com/P5-wrapper/next#readme) first
-2. Search for [existing issues](https://github.com/P5-wrapper/next/issues) that
+1. Check the [documentation](https://github.com/p5-wrapper/next#readme) first
+2. Search for [existing issues](https://github.com/p5-wrapper/next/issues) that
    might address your question
 3. If you can't find an answer, create
-   [a new issue](https://github.com/P5-wrapper/next/issues/new) with the
+   [a new issue](https://github.com/p5-wrapper/next/issues/new) with the
    `question` tag
 
 ## Found a bug?
@@ -20,25 +20,25 @@ functionality:
 If you've discovered a bug in the library:
 
 1. Check if it's already been reported in the
-   [issues](https://github.com/P5-wrapper/next/issues)
-2. If not, create [a new issue](https://github.com/P5-wrapper/next/issues/new)
+   [issues](https://github.com/p5-wrapper/next/issues)
+2. If not, create [a new issue](https://github.com/p5-wrapper/next/issues/new)
    with the `bug` tag
 3. Include steps to reproduce the issue, then explain what the expected and
-   actual behaviors are
+   actual behaviours are
 
 ## Thought of a cool new feature?
 
 If you have an idea for a new feature or enhancement:
 
 1. Check if it's already been suggested in the
-   [issues](https://github.com/P5-wrapper/next/issues)
-2. If not, create [a new issue](https://github.com/P5-wrapper/next/issues/new)
+   [issues](https://github.com/p5-wrapper/next/issues)
+2. If not, create [a new issue](https://github.com/p5-wrapper/next/issues/new)
    with the `enhancement` tag
 3. Describe the feature and why it would be valuable for your use case
 
 ## Community Support
 
-For general questions about p5.js (not specific to this wrapper), you can also
+For general questions about p5.js (not specific to this library), you can also
 check:
 
 - [p5.js forum](https://discourse.processing.org/c/p5js/10)
@@ -48,5 +48,5 @@ check:
 ## Code of Conduct
 
 Please note that this project adheres to a
-[Code of Conduct](https://github.com/P5-wrapper/next/blob/main/.github/CODE_OF_CONDUCT.md).
+[Code of Conduct](https://github.com/p5-wrapper/next/blob/main/.github/CODE_OF_CONDUCT.md).
 By participating in this project, you agree to abide by its terms.
