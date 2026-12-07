@@ -82,7 +82,7 @@ uses `Vite` and `tsc`.
   imperative `p5` patterns into this package
 - Package management: `pnpm` is the package manager, with the exact version
   pinned in the `packageManager` field of `package.json`. How a contributor
-  installs pnpm locally is their own affair. The `pnpm-lock.yaml` lockfile is
+  installs `pnpm` locally is their own affair. The `pnpm-lock.yaml` lockfile is
   committed and must never be deleted or regenerated casually. Run
   `pnpm install` after dependency changes and commit the resulting lockfile diff
 - Supply chain: `pnpm-workspace.yaml` enforces `strictPeerDependencies`,
