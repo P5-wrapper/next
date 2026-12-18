@@ -1,10 +1,12 @@
 ---
-kind: note
-id: repo-overview
-title: Repo overview - @p5-wrapper/next
 context: auto
+createdAt: 1796034411
+id: repo-overview
+kind: note
 summary: How the next adapter repository is organised, what it exports, and its build pipeline.
 tags: overview, next, adapter, p5, library
+title: Repo overview - @p5-wrapper/next
+updatedAt: 1797508800
 ---
 
 # Repo overview - @p5-wrapper/next
